@@ -1,27 +1,28 @@
+//7 Write a program to demonstrate the use of destructors. 
+//Create a class Demo with a destructor that displays a message when the object is destroyed.
 
-// 7. Write a C++ program to create a class Matrix with 2D array as a private
-// data member. Overload the + operator to add two matrices and return
-// the result.
-// (Hint: Assume matrices of same order.)
-#include<iostream>
+//Hint: Destructor name is same as class name prefixed with 
+#include <iostream>
 using namespace std;
-class matrix
+
+class Demo
 {
-    private:
-       int x[5][5];
-       int y[5][5];
-    public:
-       void oprator()
-       {
-        +x;
-        +y;
-       }
-       
-        
+public:
+    Demo()
+    {
+        cout << "Constructor Called" << endl;
+    }
+
+    ~Demo()
+    {
+        cout << "Destructor Called";
+    }
 };
+
 int main()
 {
-    matrix M;
+    Demo d;
+    cout << "Inside Main" << endl;
 
     return 0;
 }
