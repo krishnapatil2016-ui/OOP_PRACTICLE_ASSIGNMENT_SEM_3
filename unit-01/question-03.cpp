@@ -38,31 +38,3 @@ int main()
 
     return 0;
 }
-
-class Employee
-{
-    private:
-       int member_id;
-       string name;
-       float salary;
-    public:
-        Employee(int i,string n,float s)
-        {
-            member_id = i;
-            name = n;
-            salary = s;
-        }   
-        void display()
-        {
-            cout <<"Employee Id : " << member_id<<endl;
-            cout <<"Employee Name : " <<name<<endl;
-            cout <<"Employee Salary : " << salary<<endl;
-
-        }
-};
-int main()
-{
-    Employee E(45,"raghav",45000);
-    E.display();
-    return 0;
-}
