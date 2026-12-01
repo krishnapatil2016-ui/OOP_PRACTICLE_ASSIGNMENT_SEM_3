@@ -1,46 +1,59 @@
-
-// 9. Write a C++ program to create a class Rectangle with private data
-// members length and breadth. Write a member function to return area.
-// In main(), receive an object of class Rectangle and display its area.
-// (Hint: Return area as an object of the class.)
+//Write a program to create a class Matrix that allocates memory dynamically in constructor.
+// Use destructor to deallocate the memory. Hint: Use new int[rows] and delete[] in destructor.
 #include <iostream>
 using namespace std;
 
-class Rectangle
+class Matrix
 {
 private:
-    int length, breadth;
+    int rows, cols;
+    int **a;
 
 public:
-    void input()
+    Matrix(int r, int c)
     {
-        cin >> length >> breadth;
+        rows = r;
+        cols = c;
+
+        a = new int*[rows];
+
+        for(int i = 0; i < rows; i++)
+            a[i] = new int[cols];
     }
 
-    Rectangle area()
+    void input()
     {
-        Rectangle r;
-        r.length = length * breadth;
-        r.breadth = 0;
-
-        return r;
+        for(int i = 0; i < rows; i++)
+            for(int j = 0; j < cols; j++)
+                cin >> a[i][j];
     }
 
     void display()
     {
-        cout << "Area: " << length;
+        for(int i = 0; i < rows; i++)
+        {
+            for(int j = 0; j < cols; j++)
+                cout << a[i][j] << " ";
+
+            cout << endl;
+        }
+    }
+
+    ~Matrix()
+    {
+        for(int i = 0; i < rows; i++)
+            delete[] a[i];
+
+        delete[] a;
     }
 };
 
 int main()
 {
-    Rectangle r1, r2;
+    Matrix m(2, 2);
 
-    r1.input();
-
-    r2 = r1.area();
-
-    r2.display();
+    m.input();
+    m.display();
 
     return 0;
 }
