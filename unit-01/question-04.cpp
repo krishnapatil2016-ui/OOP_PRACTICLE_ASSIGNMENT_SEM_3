@@ -1,47 +1,33 @@
-
-// 4. Write a C++ program to create a class Number with a private integer
-// data member. Overload the ++ operator (both prefix and postfix) to
-// increment the value.
-// (Hint: Return the updated object after increment.)
-#include<iostream>
+//4 Write a program to create a class Complex with real and imag as data members. 
+//Use a constructor with default arguments to initialize them. Display the complex number.
+#include <iostream>
 using namespace std;
-class Number
+
+class Complex
 {
-    private:
-        int num;
-    public:
-      Number(int x)
-      {
-        num = x;
-      } 
-      Number operator++()
-      {
-        ++num;
-        return *this;
-      }
-      Number operator++(int)
-      {
-        Number temp =*this;
-        num++;
-        return temp;
-      }
-      void display()
-      {
-        cout << "Number = "<<num<<endl;
-      }
+private:
+    double real, imag;
+
+public:
+    Complex(double r = 0, double i = 0)
+    {
+        real = r;
+        imag = i;
+    }
+
+    void display()
+    {
+        cout << "Complex Number: " << real << " + " << imag << "i" << endl;
+    }
 };
+
 int main()
-{   
-    Number N(10);
-    cout<<  "origanal : ";
-    N.display();
+{
+    Complex c1;        // default constructor
+    Complex c2(3, 4);  // parameterized constructor
 
-    ++N;
-    cout << "After prefix : ";
-    N.display();
+    c1.display();
+    c2.display();
 
-    N++;
-    cout<< "After Postfix : ";
-    N.display();
     return 0;
 }
