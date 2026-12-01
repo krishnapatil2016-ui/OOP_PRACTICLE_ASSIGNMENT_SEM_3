@@ -1,41 +1,37 @@
+//Write a program to create a class BankAccount with balance as data member. 
+//Use constructors to initialize balance and a destructor to display the final balance before object destruction.
 
-//8. Write a C++ program to demonstrate pointers to members. 
-//Create a class Book with data members title and price and a member function display(). 
-//Use pointer to data members and pointer to member function to access
-
-//and call them. (Hint: Use. to access data members and ->* to call member function.)
+//Hint: Use both constructor and destructor.
 #include <iostream>
 using namespace std;
 
-class Book
+class BankAccount
 {
-public:
-    string title;
-    float price;
+private:
+    float balance;
 
-    void display()
+public:
+    BankAccount(float b)
     {
-        cout << "Title: " << title << endl;
-        cout << "Price: " << price;
+        balance = b;
+    }
+
+    void deposit(float amount)
+    {
+        balance = balance + amount;
+    }
+
+    ~BankAccount()
+    {
+        cout << "Final Balance: " << balance;
     }
 };
 
 int main()
 {
-    Book b;
+    BankAccount b(1000);
 
-    b.title = "C++";
-    b.price = 500;
-
-    string Book::*p1 = &Book::title;
-    float Book::*p2 = &Book::price;
-
-    void (Book::*p3)() = &Book::display;
-
-    cout << b.*p1 << endl;
-    cout << b.*p2 << endl;
-
-    (b.*p3)();
+    b.deposit(500);
 
     return 0;
 }
