@@ -1,44 +1,38 @@
+// Write a program to create a class Book with bookId, title and price. 
+//Use parameterized constructor to initialize values and a member
 
-// 10. Write a C++ program to create a class Time with private data members
-// hour, minute and second. Overload the == operator to compare two
-// Time objects for equality.
-// (Hint: Two times are equal if all three members are equal.)
+//function to display book details. Hint: Add a function like display() inside the class.
 #include <iostream>
 using namespace std;
 
-class Time
+class Book
 {
 private:
-    int hour, minute, second;
+    int bookId;
+    string title;
+    float price;
 
 public:
-    void input()
+    Book(int id, string t, float p)
     {
-        cin >> hour >> minute >> second;
+        bookId = id;
+        title = t;
+        price = p;
     }
 
-    bool operator==(Time t)
+    void display()
     {
-        if(hour == t.hour &&
-           minute == t.minute &&
-           second == t.second)
-            return true;
-        else
-            return false;
+        cout << "Book ID: " << bookId << endl;
+        cout << "Title: " << title << endl;
+        cout << "Price: " << price;
     }
 };
 
 int main()
 {
-    Time t1, t2;
+    Book b(101, "C++", 500);
 
-    t1.input();
-    t2.input();
-
-    if(t1 == t2)
-        cout << "Times are Equal";
-    else
-        cout << "Times are Not Equal";
+    b.display();
 
     return 0;
 }
