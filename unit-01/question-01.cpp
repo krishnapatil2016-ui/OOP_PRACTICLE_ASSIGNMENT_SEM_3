@@ -1,9 +1,4 @@
-
-// 1. Write a C++ program to create a class BankAccount with private data 
-// members accountNo and balance. Provide member functions to deposit
-// and withdraw amount. Display the final balance.
-#include<iostream>
-#include<stdlib.h>//Write a program to create a class Time with data members hour, minute and second.
+//Write a program to create a class Time with data members hour, minute and second.
 // Use a default constructor to initialize all data members to 0 and display the time.
 #include <iostream>
 using namespace std;
