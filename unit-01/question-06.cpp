@@ -1,27 +1,42 @@
+//Write a program to create a class Student with a copy constructor.
+//Copy data from one object to another using the copy constructor and display the copied data.
 
-// Write a C++ program to demonstrate static data member. Create a class
-// Student with static data member count that keeps track of total number
-// of Student objects created. Display count using a static member function.
-#include<iostream>
+//Hint: Copy constructor takes object of the same class as parameter.
+#include <iostream>
 using namespace std;
-class student 
+
+class Student
 {
-    private:
-        static int count;
-    public:
-        student()
-        {
-            count++;
-        }    
-        static void showcount()
-        {
-            cout << "Total objects : "<< count <<endl;
-        }
+private:
+    int rollNo;
+    int marks;
+
+public:
+    Student(int r, int m)
+    {
+        rollNo = r;
+        marks = m;
+    }
+
+    Student(Student &s)
+    {
+        rollNo = s.rollNo;
+        marks = s.marks;
+    }
+
+    void display()
+    {
+        cout << "Roll No: " << rollNo << endl;
+        cout << "Marks: " << marks << endl;
+    }
 };
-int student :: count = 0;
+
 int main()
 {
-    student s1,s2,s3,s4;
-    student :: showcount();
+    Student s1(101, 80);
+    Student s2(s1);
+
+    s2.display();
+
     return 0;
 }
