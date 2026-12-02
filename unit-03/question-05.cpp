@@ -1,4 +1,3 @@
-
 //Write a C++ program to demonstrate opening and closing files by creating a class Book containing book ID, book name, and price. 
 //Write the details into a file and then read them back after reopening the file.
 #include <iostream>
