@@ -1,26 +1,22 @@
-
-//Write a C++ program to handle exceptions in functions by throwing exception from a function and catching it in main().
+//Write a C++ program to read 10 integers in a vector and use STL sort() algorithm to arrange them in ascending order and display the sorted list.
 #include <iostream>
+#include <vector>
+#include <algorithm>
 using namespace std;
-
-void divide(int a, int b)
-{
-    if(b == 0)
-        throw b;
-
-    cout << "Result: " << a / b;
-}
 
 int main()
 {
-    try
-    {
-        divide(10, 0);
-    }
-    catch(int x)
-    {
-        cout << "Cannot Divide by Zero";
-    }
+    vector<int> v(10);
+
+    cout << "Enter 10 numbers: ";
+    for(int i = 0; i < 10; i++)
+        cin >> v[i];
+
+    sort(v.begin(), v.end());
+
+    cout << "Sorted list: ";
+    for(int x : v)
+        cout << x << " ";
 
     return 0;
 }
