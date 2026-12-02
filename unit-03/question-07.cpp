@@ -1,4 +1,3 @@
-
 //Write a C++ program to demonstrate random file access using seekg() and seekp() by creating a class Student.
 //Store multiple student records in a binary file and retrieve a specific record using its position.
 
